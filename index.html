@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Site Simples — Modelo</title>
+  <meta name="description" content="Template simples em HTML, CSS e JS para site qualquer." />
+
+  <style>
+    /* Reset leve */
+    * {box-sizing: border-box; margin: 0; padding: 0}
+    html,body {height:100%; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#222}
+    body {display:flex; flex-direction:column; min-height:100vh; background: #f7f8fb;}
+
+    header {
+      background: linear-gradient(90deg,#4f46e5,#06b6d4);
+      color: white;
+      padding: 18px 20px;
+    }
+    .container {max-width:1000px; margin:0 auto;}
+
+    nav {display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .brand {font-weight:700; letter-spacing:0.2px}
+    .nav-links {display:flex; gap:14px}
+    .nav-links a {color:rgba(255,255,255,0.95); text-decoration:none; font-weight:600; padding:6px 8px; border-radius:6px}
+    .nav-links a:hover {background: rgba(255,255,255,0.08)}
+
+    /* botão mobile */
+    .menu-btn {display:none; background:transparent; border:0; color:white; font-size:20px}
+
+    main {flex:1; padding:36px 20px}
+    .hero {
+      background: white;
+      border-radius:12px;
+      padding:28px;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+      display:flex; gap:24px; align-items:center;
+      flex-wrap:wrap;
+    }
+    .hero .left {flex:1 1 320px}
+    .hero h1 {font-size:28px; margin-bottom:8px}
+    .hero p {color:#475569; margin-bottom:14px}
+    .cta {display:inline-block; padding:10px 16px; background:#06b6d4; color:white; text-decoration:none; border-radius:8px; font-weight:700}
+    .features {margin-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px}
+    .card {background:#fff; padding:14px; border-radius:10px; box-shadow:0 6px 14px rgba(15,23,42,0.04)}
+    footer {padding:18px 20px; text-align:center; color:#475569; font-size:14px}
+
+    /* formulário simples */
+    form {display:grid; gap:8px; width:100%; max-width:420px}
+    input, textarea {padding:10px; border-radius:8px; border:1px solid #e6e9ef; font-size:14px}
+    button[type="submit"]{padding:10px; border-radius:8px; border:0; background:#4f46e5; color:white; font-weight:700; cursor:pointer}
+
+    /* responsivo */
+    @media (max-width:700px){
+      .nav-links {display:none}
+      .menu-btn {display:inline-block}
+      .hero {padding:18px}
+      .hero h1 {font-size:22px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">MeuSite</div>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#contato">Contato</a>
+        </div>
+
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" id="sobre">
+        <div class="left">
+          <h1>Site simples, rápido e funcional</h1>
+          <p>Um modelo limpo para começar o seu projeto. Edite texto, cores e imagens conforme a sua necessidade — é tudo só HTML/CSS/JS.</p>
+          <a class="cta" href="#contato">Fale conosco</a>
+
+          <div class="features" style="margin-top:16px;">
+            <div class="card">
+              <h3>Design Responsivo</h3>
+              <p>Funciona bem em celular e desktop.</p>
+            </div>
+            <div class="card">
+              <h3>Fácil de editar</h3>
+              <p>Somente um arquivo — ótimo para protótipos.</p>
+            </div>
+            <div class="card">
+              <h3>Sem dependências</h3>
+              <p>Não precisa de frameworks ou build tools.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:0 0 260px; min-width:200px; text-align:center;">
+          <!-- imagem ilustrativa simples -->
+          <svg width="180" height="140" viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect rx="12" width="180" height="140" fill="#eef2ff"/>
+            <circle cx="90" cy="50" r="28" fill="#c7d2fe"/>
+            <rect x="30" y="92" width="120" height="20" rx="4" fill="#c7f5f8"/>
+          </svg>
+        </div>
+      </section>
+
+      <section id="servicos" style="margin-top:22px;">
+        <h2 style="margin-bottom:10px">O que fazemos</h2>
+        <div style="display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+          <div class="card">
+            <h4>Consultoria</h4>
+            <p>Orientação para transformar ideias em projetos reais.</p>
+          </div>
+          <div class="card">
+            <h4>Desenvolvimento</h4>
+            <p>Sites e aplicações leves e performáticas.</p>
+          </div>
+          <div class="card">
+            <h4>Design</h4>
+            <p>Interfaces claras e usáveis, pensadas no usuário.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" style="margin-top:22px;">
+        <h2 style="margin-bottom:10px">Contato</h2>
+        <p style="margin-bottom:8px; color:#475569">Envie uma mensagem — este formulário é só visual (não envia nada por padrão).</p>
+
+        <form onsubmit="event.preventDefault(); alert('Obrigado! Formulário simulado.');">
+          <input type="text" placeholder="Seu nome" required />
+          <input type="email" placeholder="Seu email" required />
+          <textarea rows="4" placeholder="Mensagem" required></textarea>
+          <button type="submit">Enviar</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> MeuSite. Feito com ♥ — Modifique à vontade.</small>
+    </div>
+  </footer>
+
+  <script>
+    // pequenas funcionalidades: ano dinâmico e menu mobile
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.style.display === 'flex';
+      navLinks.style.display = open ? 'none' : 'flex';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+    });
+
+    // acessibilidade: fechar menu ao clicar em link (mobile)
+    Array.from(navLinks.querySelectorAll('a')).forEach(a => a.addEventListener('click', () => {
+      if (window.innerWidth <= 700) {
+        navLinks.style.display = 'none';
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    }));
+  </script>
+</body>
+</html>
